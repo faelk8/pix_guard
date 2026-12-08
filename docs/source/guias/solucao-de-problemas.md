@@ -12,8 +12,9 @@ Esta página lista os erros mais comuns ao executar a demo ou os comandos indivi
 PIXGUARD_DASHBOARD_PORT=8502 make demo
 ```
 
-Para o Console, defina `PIXGUARD_KAFKA_CONSOLE_PORT` antes de subir o serviço. Para uso permanente, copie
-`.env.example` para `.env` e altere os valores. As portas estão em {doc}`../referencia/configuracao`.
+No `make demo`, a porta do painel vale só quando definida no shell, como acima; o `.env` não altera a demo.
+Para o Console, defina `PIXGUARD_KAFKA_CONSOLE_PORT` no shell ou no `.env` antes de subir o serviço com
+`docker compose`. As variáveis e onde cada uma vale estão em {doc}`../referencia/configuracao`.
 
 ## Projeto Compose reaproveitado com IDs já usados
 

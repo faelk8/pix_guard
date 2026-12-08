@@ -27,13 +27,13 @@ o lote de origem, o SHA-256 da fonte e o ordinal da linha. A imagem do tópico e
 ## Testar com um tópico próprio
 
 Para praticar sem tocar no tópico do lote, crie um tópico de demonstração e publique uma mensagem marcada como
-sintética:
+sintética. Os comandos usam o projeto da demo, o mesmo do Console:
 
 ```bash
-docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
+COMPOSE_PROJECT_NAME=pixguard-demo docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
   --create --if-not-exists --topic pixguard-console-demo --partitions 1 --replication-factor 1
 printf '%s\n' '{"schema_version":"payment_event_v1","event_id":"demo-0001","label_is_synthetic":true,"message":"evento fictício de demonstração"}' \
-  | docker compose exec -T kafka /opt/kafka/bin/kafka-console-producer.sh \
+  | COMPOSE_PROJECT_NAME=pixguard-demo docker compose exec -T kafka /opt/kafka/bin/kafka-console-producer.sh \
       --bootstrap-server kafka:9092 --topic pixguard-console-demo
 ```
 

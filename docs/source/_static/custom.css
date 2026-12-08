@@ -33,7 +33,7 @@ html[data-theme="dark"] {
     --pst-color-target: color-mix(in srgb, var(--pg-imp) 20%, transparent);
 }
 
-/* 30%: topo na secundária, com o texto próprio de cada tema. */
+/* 30%: topo no azul vitrola, com texto branco. */
 .bd-header,
 .bd-header .navbar-header-items {
     background: var(--pg-sec) !important;

@@ -9,5 +9,11 @@
       localStorage.setItem("mode", "light");
       localStorage.setItem("theme", "light");
     } catch (_) {}
+    // A busca foi removida do portal: impede que Ctrl+K (ou Cmd+K) abra o diálogo de busca do tema.
+    window.addEventListener("keydown", function (evento) {
+      if ((evento.ctrlKey || evento.metaKey) && /^k$/i.test(evento.key)) {
+        evento.stopImmediatePropagation();
+      }
+    }, true);
   </script>
 {% endblock %}

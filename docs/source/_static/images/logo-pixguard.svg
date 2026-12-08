@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t d">
+  <title id="t">PixGuard AI</title>
+  <desc id="d">Escudo com três camadas de dados empilhadas e um sinal de verificação.</desc>
+  <!-- Cores do tema 1 "Linho e vitrola". Escudo escuro com fundo próprio para ler bem no topo azul e no fundo linho. -->
+  <path d="M64 6 L114 24 V60 C114 92 92 113 64 122 C36 113 14 92 14 60 V24 Z" fill="#1F2A33"/>
+  <path d="M64 6 L114 24 V60 C114 92 92 113 64 122 C36 113 14 92 14 60 V24 Z" fill="none" stroke="#EFE8D8" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Camadas Bronze, Silver e Gold do pipeline. -->
+  <rect x="34" y="34" width="44" height="10" rx="5" fill="#EFE8D8"/>
+  <rect x="34" y="52" width="36" height="10" rx="5" fill="#EFE8D8" opacity="0.8"/>
+  <rect x="34" y="70" width="26" height="10" rx="5" fill="#EFE8D8" opacity="0.6"/>
+  <!-- Verificação: a regra avaliada contra os rótulos. -->
+  <path d="M62 82 L76 96 L100 62" fill="none" stroke="#E4704F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,4 +1,4 @@
-.PHONY: build up down test config storage-check docs-build
+.PHONY: build up down test config storage-check docs-build demo demo-down
 
 build:
 	docker compose build
@@ -20,3 +20,11 @@ storage-check:
 
 docs-build:
 	docker compose --profile docs run --rm --build docs
+
+# Demonstração ponta a ponta da FASE 5: zera o projeto da demo, roda tudo e sobe o dashboard.
+demo:
+	./scripts/demo.sh
+
+# Remove containers, rede e volumes somente do projeto da demo.
+demo-down:
+	./scripts/demo.sh down

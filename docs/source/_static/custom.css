@@ -112,7 +112,7 @@ html[data-theme="dark"] {
     border-right: 1px solid var(--pst-color-border);
 }
 
-/* Página em largura total: o menu (cor de 30%) encosta na borda esquerda, sem faixa da cor principal ao lado.
+/* Página em largura total: o menu, na cor principal e separado do artigo por uma borda, encosta na borda esquerda.
    O topo mantém o mesmo alinhamento com um recuo interno. */
 .bd-page-width {
     width: 100%;

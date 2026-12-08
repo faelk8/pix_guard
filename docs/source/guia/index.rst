@@ -12,6 +12,32 @@ Docker executa os serviços em containers. Docker Compose é a ferramenta que in
 nomeado mantém os arquivos entre execuções. O requisito para acompanhar esta fase é ter Docker Engine com
 Docker Compose instalado.
 
+Caminho mais rápido: um único comando
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Para ver o fluxo completo funcionando, rode na pasta raiz do projeto:
+
+.. code-block:: bash
+
+   make demo
+
+O comando executa as FASES 1–5 em containers e mostra cada etapa numerada:
+
+#. gera 100.000 eventos;
+#. publica o lote no Kafka;
+#. captura os offsets e exporta o snapshot;
+#. processa no Spark os caminhos via Kafka e offline;
+#. avalia a regra duas vezes;
+#. sobe o dashboard em http://localhost:8501.
+
+No fim, imprime um resumo com as contagens dos dois caminhos e falha se alguma etapa falhar ou se os caminhos
+divergirem. Cada execução recria os volumes do projeto Compose ``pixguard-demo``, sem tocar em outros
+projetos. Para remover tudo o que a demo criou, use ``make demo-down``. Os detalhes estão em
+:doc:`integracao-fase-5`.
+
+Primeiro contato, etapa por etapa
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 No terminal, na pasta raiz do projeto:
 
 .. code-block:: bash

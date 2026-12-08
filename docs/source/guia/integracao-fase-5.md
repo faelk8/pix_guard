@@ -16,6 +16,42 @@ Todos os eventos e rótulos são inventados. O ensaio usa **snapshots finitos de
 estabelecem processamento contínuo, alta disponibilidade, semântica *exactly-once* de ponta a ponta nem eficácia
 contra fraude real.
 
+## Executar tudo com um comando
+
+Na raiz do repositório:
+
+```bash
+make demo
+```
+
+O alvo chama `scripts/demo.sh`, que executa em containers as mesmas etapas descritas neste guia, nesta ordem:
+
+1. recria os volumes do projeto Compose `pixguard-demo`;
+2. constrói as imagens;
+3. sobe o Kafka e cria o tópico;
+4. gera 100.000 eventos com a seed 42;
+5. publica o lote;
+6. captura os offsets de 0 a 99.999 e exporta o snapshot;
+7. processa no Spark o snapshot e o JSONL original;
+8. avalia a regra duas vezes e compara as avaliações;
+9. sobe o dashboard.
+
+No fim, o script lê os manifestos e imprime um resumo. Na execução de referência, que levou cerca de 4 minutos:
+
+```text
+                   Kafka   Offline
+  Bronze     :    100000    100000
+  Silver     :    100000    100000
+  Quarentena :         0         0
+  Gold       :      3269      3269
+  Regra      : TP=5008 FP=0 FN=0 TN=94992, duas avaliações equivalentes
+```
+
+O script para na primeira etapa que falhar e termina com erro se as contagens dos dois caminhos divergirem.
+Para usar outra porta no dashboard, rode `PIXGUARD_DASHBOARD_PORT=8502 make demo`. Para outro nome de projeto,
+defina `PIXGUARD_DEMO_PROJECT`. O comando `make demo-down` remove containers, rede e volumes somente desse
+projeto. Para conferir hashes e comparar os Parquet Gold por grupo, siga os comandos individuais do runbook.
+
 ## Entender o percurso
 
 ```{mermaid}

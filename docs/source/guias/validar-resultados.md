@@ -12,28 +12,20 @@ esperada em {doc}`../inicio-rapido`.
 ## 2. Painel
 
 Abra http://localhost:8501, ou a porta definida em `PIXGUARD_DASHBOARD_PORT`. O painel lê manifestos e resumos
-gravados no volume e não executa Spark. A tela tem quatro blocos:
+gravados no volume e não executa Spark. A tela tem quatro blocos, nesta ordem:
 
 | Bloco no painel | O que mostra | Valores esperados na demo |
 |---|---|---|
 | Estado da geração | Progresso, volume gravado e horários do gerador | 100.000 de 100.000 eventos |
-| Transporte Kafka — FASE 2 | Publicação, captura e snapshot exportado | 100.000 confirmados, 0 incertos, 0 não enviados; 100.000 capturados; 100.000 exportados, 0 em quarentena |
 | Processamento offline — FASE 3 | Contagens por camada e os 20 maiores grupos Gold | Bronze e Silver 100.000; quarentena 0; 3.269 grupos Gold |
 | Avaliação da regra — FASE 4 | Matriz de confusão, métricas e amostra de explicações | TP 5.008, FP 0, FN 0, TN 94.992 |
+| Transporte Kafka — FASE 2 | Publicação, captura e snapshot exportado | 100.000 confirmados, 0 incertos, 0 não enviados; 100.000 capturados; 100.000 exportados, 0 em quarentena |
 
 Os títulos com "FASE N" vêm do histórico do projeto, resumido em
 {ref}`Histórico das fases <historico-fases>`.
 
 Quando um bloco não tem dados, o painel informa a ausência em vez de exibir zeros. Se uma execução posterior
 falhar, o painel mantém os números do último sucesso e mostra um aviso.
-
-```{figure} ../_static/images/demo-dashboard-kafka.png
-:target: ../_static/images/demo-dashboard-kafka.png
-:alt: Seção Transporte Kafka do painel: publicação concluída com 100.000 produzidos e confirmados, captura com 100.000 coordenadas e snapshot com 100.000 exportados.
-:width: 80%
-
-Bloco de transporte Kafka do painel.
-```
 
 ```{figure} ../_static/images/demo-dashboard-camadas.png
 :target: ../_static/images/demo-dashboard-camadas.png
@@ -49,6 +41,14 @@ Bloco de processamento Spark do painel.
 :width: 80%
 
 Bloco de avaliação da regra do painel.
+```
+
+```{figure} ../_static/images/demo-dashboard-kafka.png
+:target: ../_static/images/demo-dashboard-kafka.png
+:alt: Seção Transporte Kafka do painel: publicação concluída com 100.000 produzidos e confirmados, captura com 100.000 coordenadas e snapshot com 100.000 exportados.
+:width: 80%
+
+Bloco de transporte Kafka do painel.
 ```
 
 ## 3. Camadas medalhão

@@ -2,7 +2,18 @@
 {% block extrahead %}
   {{ super() }}
   <script>
-    document.documentElement.dataset.mode = "dark";
-    document.documentElement.dataset.theme = "dark";
+    // Tema fixo do projeto: 1 "Linho e vitrola", claro. O PyData relê "mode" e "theme" do localStorage.
+    document.documentElement.dataset.mode = "light";
+    document.documentElement.dataset.theme = "light";
+    try {
+      localStorage.setItem("mode", "light");
+      localStorage.setItem("theme", "light");
+    } catch (_) {}
+    // A busca foi removida do portal: impede que Ctrl+K (ou Cmd+K) abra o diálogo de busca do tema.
+    window.addEventListener("keydown", function (evento) {
+      if ((evento.ctrlKey || evento.metaKey) && /^k$/i.test(evento.key)) {
+        evento.stopImmediatePropagation();
+      }
+    }, true);
   </script>
 {% endblock %}

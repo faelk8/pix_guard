@@ -239,7 +239,7 @@ retroativamente que Silver permaneceu igual desde sua criação.
 
 O dashboard verifica o manifesto e hashes dos artefatos e mostra matriz, métricas, baseline e até vinte
 explicações. Ele não importa Spark. Quando um denominador é zero, mostra valor nulo/indefinido com sua razão.
-Consulte [o guia de análise](source/guia/analise-fase-4.md) para termos e comandos.
+Consulte [o conceito da avaliação da regra](source/conceitos/avaliacao-regra.md) para termos e comandos.
 
 Kafka streaming não está envolvido, ML não foi desenvolvido e não houve avaliação cega nem dados reais. A ADR
 0005 permanece `proposed`: os defaults executados são configuração observada para estudo, não decisão de produto

@@ -6,6 +6,9 @@
   <img alt="Python" height="72" width="80" src="https://cdn.simpleicons.org/python/3776AB">
 </div>
 
+<br>
+<br>
+
 O PixGuard AI é um laboratório de engenharia de dados com pagamentos e rótulos fictícios. Com a seed 42,
 o gerador produz 100.000 eventos. O publicador envia o lote ao Kafka e a captura congela uma faixa de
 offsets. O exportador transforma essa faixa em um arquivo JSONL para o Spark Declarative Pipelines (SDP).

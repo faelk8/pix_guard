@@ -2,7 +2,12 @@
 {% block extrahead %}
   {{ super() }}
   <script>
-    document.documentElement.dataset.mode = "dark";
-    document.documentElement.dataset.theme = "dark";
+    // Tema fixo do projeto: 1 "Linho e vitrola", claro. O PyData relê "mode" e "theme" do localStorage.
+    document.documentElement.dataset.mode = "light";
+    document.documentElement.dataset.theme = "light";
+    try {
+      localStorage.setItem("mode", "light");
+      localStorage.setItem("theme", "light");
+    } catch (_) {}
   </script>
 {% endblock %}

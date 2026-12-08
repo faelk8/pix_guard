@@ -6,26 +6,96 @@ html {
     --pst-sidebar-font-size: 0.875rem;
 }
 
-html[data-theme="light"] {
-    --pst-color-primary: #075985;
-    --pst-color-secondary: #b93815;
-    --pst-color-background: #ffffff;
-    --pst-color-on-background: #ffffff;
-    --pst-color-surface: #f5f7f9;
-    --pst-color-text-base: #243247;
-    --pst-color-text-muted: #526173;
-    --pst-color-border: #dce3ea;
+/* Tema 1 "Linho e vitrola" (regra global de temas), fixo neste projeto: 60% linho cru (fundo e menu),
+   30% azul vitrola (topo e cabeçalhos de tabela), 10% coral agulha (botão e faixa do item ativo).
+   O coral só entra como preenchimento; links usam o azul vitrola. */
+html {
+    --pg-bg: #EFE8D8; --pg-surface: #E5DCC8; --pg-text: #1F2A33; --pg-muted: #4A5561; --pg-border: #CFC4AC;
+    --pg-sec: #2F5D7C; --pg-on-sec: #FFFFFF; --pg-imp: #E4704F; --pg-on-imp: #1F2326;
+    --pg-link: #2F5D7C; --pg-link-hover: #1F4058;
 }
 
+html[data-theme="light"],
 html[data-theme="dark"] {
-    --pst-color-primary: #7dd3fc;
-    --pst-color-secondary: #ffb08a;
-    --pst-color-background: #111923;
-    --pst-color-on-background: #17212e;
-    --pst-color-surface: #1e2c3c;
-    --pst-color-text-base: #e5edf5;
-    --pst-color-text-muted: #b3c1d0;
-    --pst-color-border: #354458;
+    --pst-color-primary: var(--pg-link);
+    --pst-color-secondary: var(--pg-link);
+    --pst-color-accent: var(--pg-link);
+    --pst-color-link: var(--pg-link);
+    --pst-color-link-hover: var(--pg-link-hover);
+    --pst-color-background: var(--pg-bg);
+    --pst-color-on-background: var(--pg-surface);
+    --pst-color-surface: var(--pg-surface);
+    --pst-color-on-surface: var(--pg-text);
+    --pst-color-text-base: var(--pg-text);
+    --pst-color-text-muted: var(--pg-muted);
+    --pst-color-border: var(--pg-border);
+    --pst-color-inline-code: var(--pg-link);
+    --pst-color-target: color-mix(in srgb, var(--pg-imp) 20%, transparent);
+}
+
+/* 30%: topo na secundária, com o texto próprio de cada tema. */
+.bd-header,
+.bd-header .navbar-header-items {
+    background: var(--pg-sec) !important;
+    color: var(--pg-on-sec);
+}
+
+.bd-header .navbar-brand .logo__title,
+.bd-header .navbar-brand,
+.bd-header .pst-navbar-icon,
+.bd-header button {
+    color: var(--pg-on-sec) !important;
+}
+
+/* 60%: menu lateral na cor principal, separado do artigo por uma borda. */
+.bd-sidebar-primary {
+    background: var(--pg-bg) !important;
+    color: var(--pg-text);
+    border-right: 1px solid var(--pg-border);
+}
+
+.bd-sidebar-primary a,
+.bd-sidebar-primary .caption-text,
+.bd-sidebar-primary .sidebar-primary-items__start,
+.bd-sidebar-primary p,
+.bd-sidebar-primary h3,
+.bd-sidebar-primary button,
+.bd-sidebar-primary .bd-links__title,
+#pst-collapse-sidebar-button,
+#pst-collapse-sidebar-button span,
+#pst-collapse-sidebar-button i {
+    color: var(--pg-text) !important;
+}
+
+.bd-header .navbar-brand img {
+    height: 2.4rem;
+    width: auto;
+}
+
+.bd-sidebar-primary a:hover {
+    text-decoration: underline;
+}
+
+/* Item ativo: negrito com faixa de impacto (o impacto entra como preenchimento, não como texto). */
+.bd-sidebar-primary .current > a,
+.bd-sidebar-primary a.current {
+    font-weight: 700;
+    box-shadow: inset 4px 0 0 var(--pg-imp) !important;
+    background: var(--pg-surface);
+}
+
+.bd-article code.literal {
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-border);
+}
+
+.bd-article thead th {
+    background: var(--pg-sec);
+    color: var(--pg-on-sec);
+}
+
+.bd-article a {
+    text-underline-offset: 3px;
 }
 
 .bd-header {
@@ -39,14 +109,27 @@ html[data-theme="dark"] {
 }
 
 .bd-sidebar-primary {
-    background: var(--pst-color-surface);
     border-right: 1px solid var(--pst-color-border);
 }
 
-/* O conjunto página + barras ocupa 94% da janela; o artigo usa o espaço livre. */
+/* Página em largura total: o menu (cor de 30%) encosta na borda esquerda, sem faixa da cor principal ao lado.
+   O topo mantém o mesmo alinhamento com um recuo interno. */
 .bd-page-width {
-    width: 94%;
-    max-width: 94vw;
+    width: 100%;
+    max-width: 100%;
+}
+
+.bd-header .bd-header__inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.bd-main .bd-content {
+    padding-right: 1.5rem;
+}
+
+.bd-sidebar-primary {
+    padding-left: 1.5rem;
 }
 
 .bd-main .bd-content .bd-article-container {
@@ -157,7 +240,7 @@ body:has(.learning-hero) .prev-next-area { display: none; }
 .learning-eyebrow { color: var(--pst-color-primary); font-size: .75rem; font-weight: 750; letter-spacing: .16em; }
 .learning-hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.08; max-width: 850px; margin: 1.25rem 0; }
 .learning-intro { max-width: 620px; color: var(--pst-color-text-muted); font-size: 1.15rem; }
-.learning-cta { display: inline-flex; gap: 2rem; padding: .85rem 1.3rem; border-radius: .5rem; background: var(--pst-color-primary); color: var(--pst-color-background) !important; text-decoration: none !important; font-weight: 650; margin: 1rem 0; }
+.learning-cta { display: inline-flex; gap: 2rem; padding: .85rem 1.3rem; border-radius: .5rem; background: var(--pg-imp); color: var(--pg-on-imp) !important; text-decoration: none !important; font-weight: 650; margin: 1rem 0; }
 .learning-stats { display: flex; flex-wrap: wrap; gap: 2rem; padding: 2rem 0 0; color: var(--pst-color-text-muted); font-size: .875rem; }
 .learning-stats strong { color: var(--pst-color-text-base); font-size: 1.25rem; margin-right: .4rem; }
 .learning-section { scroll-margin-top: 6rem; border-top: 1px solid var(--pst-color-border); padding: 2.5rem 0 1rem; }

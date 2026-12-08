@@ -37,11 +37,16 @@ myst_fence_as_directive = {"mermaid"}
 html_theme = "pydata_sphinx_theme"
 html_title = "PixGuard AI · Documentação"
 html_theme_options = {
-    "logo": {"text": "PixGuard AI Docs"},
+    "logo": {
+        "text": "PixGuard AI Docs",
+        "image_light": "_static/images/logo-pixguard.svg",
+        "image_dark": "_static/images/logo-pixguard.svg",
+        "alt_text": "PixGuard AI, página inicial",
+    },
     "navbar_start": ["navbar-logo"],
     "navbar_center": [],
     "navbar_end": [],
-    "navbar_persistent": ["search-button-field"],
+    "navbar_persistent": [],
     "show_nav_level": 2,
     "navigation_depth": 4,
     "show_toc_level": 2,
@@ -52,8 +57,9 @@ html_theme_options = {
     "footer_start": ["copyright"],
     "footer_end": ["sphinx-version", "theme-version"],
 }
-html_context = {"default_mode": "dark"}
+html_context = {"default_mode": "light"}
 html_static_path = ["_static"]
+html_favicon = "_static/images/logo-pixguard.svg"
 html_sidebars = {"index": [], "**": ["sidebar-collapse", "sidebar-nav-bs"]}
 mermaid_params = ["--theme", "forest"]
 

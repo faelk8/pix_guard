@@ -5,6 +5,9 @@ aplicação, Kafka, dashboard e documentação executam dentro de containers.
 
 | Ação | Comando |
 |---|---|
+| Executar a demonstração completa (FASES 1–5) | `make demo` |
+| Executar a demonstração com o dashboard em outra porta | `PIXGUARD_DASHBOARD_PORT=8502 make demo` |
+| Remover containers, rede e volumes da demonstração | `make demo-down` |
 | Validar arquivos Compose | `docker compose config --quiet` |
 | Subir Kafka, aplicação e painel | `docker compose up -d --wait dashboard` |
 | Subir Kafka e Redpanda Console | `docker compose up -d --wait redpanda-console` |

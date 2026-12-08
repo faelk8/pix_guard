@@ -5,6 +5,10 @@ O Spark processa esse snapshot e o arquivo original em duas execuções. A compa
 preservou as contagens e os agregados monetários. Duas avaliações posteriores verificam se a regra produz
 os mesmos resultados quando recebe a mesma Silver.
 
+> Para executar o fluxo inteiro sem digitar os comandos abaixo, use `make demo`, que chama
+> `scripts/demo.sh`, e `make demo-down` para limpar. Este roteiro continua sendo a referência das etapas
+> individuais, dos hashes e da comparação Gold por grupo.
+
 ## Preparar o ambiente
 
 Use Docker Engine e Docker Compose com suporte a perfis e a `up --wait`. A partir da raiz do repositório,

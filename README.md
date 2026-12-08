@@ -6,10 +6,41 @@
   <img alt="Python" height="72" width="80" src="https://cdn.simpleicons.org/python/3776AB">
 </div>
 
+<br>
+<br>
+
 O PixGuard AI é um laboratório de engenharia de dados com pagamentos e rótulos fictícios. Com a seed 42,
 o gerador produz 100.000 eventos. O publicador envia o lote ao Kafka e a captura congela uma faixa de
 offsets. O exportador transforma essa faixa em um arquivo JSONL para o Spark Declarative Pipelines (SDP).
 Também é possível processar diretamente o JSONL original para conferir os resultados.
+
+## Demonstração com um único comando
+
+Com Docker e Docker Compose instalados, rode na raiz do repositório:
+
+```bash
+make demo
+```
+
+O comando executa o fluxo inteiro em containers:
+
+1. zera o projeto Compose da demo;
+2. gera os 100.000 eventos;
+3. publica o lote no Kafka;
+4. captura os offsets e exporta o snapshot;
+5. processa no Spark o caminho via Kafka e o offline;
+6. avalia a regra duas vezes e compara os resultados;
+7. sobe o dashboard em http://localhost:8501.
+
+No fim, mostra um resumo com as contagens dos dois caminhos. Termina com erro se uma etapa falhar ou se os
+caminhos divergirem. A execução de referência levou cerca de 4 minutos.
+
+```bash
+make demo-down   # remove containers, rede e volumes do projeto da demo
+```
+
+A demo usa o projeto Compose `pixguard-demo` e não altera outros projetos. Para outra porta, rode
+`PIXGUARD_DASHBOARD_PORT=8502 make demo`. Para outro nome de projeto, use `PIXGUARD_DEMO_PROJECT`.
 
 ## Do Kafka ao dashboard
 

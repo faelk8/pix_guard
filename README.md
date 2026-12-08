@@ -1,4 +1,7 @@
-<h1 align="center">PixGuard AI</h1>
+<h1 align="center">
+  <img alt="Logo do PixGuard AI" height="120" width="120" src="docs/source/_static/images/logo-pixguard.svg"><br>
+  PixGuard AI
+</h1>
 
 <div align="center">
   <img alt="Apache Kafka" height="72" width="80" src="https://cdn.simpleicons.org/apachekafka/231F20">
@@ -52,7 +55,7 @@ Na FASE 5, tanto a entrada via Kafka quanto a offline produziram 100.000 eventos
 a soma de R$ 245.449.133,57. Duas avaliações sobre a mesma Silver reproduziram a classificação do simulador.
 O experimento é local, trabalha com snapshots finitos e não estabelece processamento contínuo nem garantia
 de entrega exatamente uma vez. As métricas descrevem exclusivamente dados sintéticos.
-[Estudar a integração final — guia Sphinx da FASE 5](docs/source/guia/integracao-fase-5.md)
+[Validar os resultados — guia Sphinx](docs/source/guias/validar-resultados.md)
 e [reproduzir a FASE 5 em Docker](docs/runbooks/fase-5.md).
 
 ## Processar o lote da FASE 3
@@ -122,7 +125,7 @@ em [docs/adr/](docs/adr/), e as notas de estudo em [docs/learning-notes.md](docs
 publicado por entregas vinculadas a Issues e Pull Requests; consulte o estado de cada fase antes de usar os
 serviços descritos no plano.
 
-Para entender ou executar a análise, consulte o [guia da FASE 4](docs/source/guia/analise-fase-4.md). Os números
+Para entender ou executar a análise, consulte o [conceito da avaliação da regra](docs/source/conceitos/avaliacao-regra.md). Os números
 perfeitos observados vêm de faixas de valores separadas de propósito no gerador: eles demonstram conformidade
 com o simulador, não capacidade de detectar fraude real.
 
